@@ -2,3 +2,5 @@
 [05-Nov-2026 18:02:41 UTC] Automatic updates starting...
 [05-Nov-2026 18:02:42 UTC] Automatic updates complete.
 [05-Nov-2026 18:02:42 UTC] Cron reschedule event error for hook: clarity_collect_batch_cron, Error code: invalid_schedule, Error message: Event schedule does not exist., Data: {"schedule":"clarity_request_recurrence","args":[],"interval":300}
+[16-Nov-2026 12:15:06 UTC] PHP Fatal error:  Cannot redeclare tresundios_icon() (previously declared in /Volumes/cliss/repotresundios/tresundios_in_wordpress/wp-content/mu-plugins/tresundios-core/includes/data.php:359) in /Volumes/cliss/repotresundios/tresundios_in_wordpress/wp-content/themes/tresundios-in/functions.php on line 318
+[16-Nov-2026 12:15:14 UTC] PHP Fatal error:  Cannot redeclare tresundios_icon() (previously declared in /Volumes/cliss/repotresundios/tresundios_in_wordpress/wp-content/mu-plugins/tresundios-core/includes/data.php:359) in /Volumes/cliss/repotresundios/tresundios_in_wordpress/wp-content/themes/tresundios-in/functions.php on line 318

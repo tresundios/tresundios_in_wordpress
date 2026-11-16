@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'TRESUNDIOS_THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
 require_once __DIR__ . '/inc/content.php';
+require_once __DIR__ . '/inc/seed-case-studies.php';
 
 add_action(
 	'after_setup_theme',
@@ -19,7 +20,7 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 		remove_theme_support( 'core-block-patterns' );
-		add_editor_style( array( 'assets/css/base.css', 'assets/css/site.css', 'assets/css/products.css', 'assets/css/immersive.css' ) );
+		add_editor_style( array( 'assets/css/base.css', 'assets/css/site.css', 'assets/css/products.css', 'assets/css/immersive.css', 'assets/css/ledger.css', 'assets/css/hero-ledger.css' ) );
 		add_post_type_support( 'page', 'excerpt' );
 	}
 );
@@ -46,6 +47,53 @@ add_action(
 );
 
 /**
+ * Contact email addresses: navis@tresundios.com is primary, navis@tresundios.in secondary.
+ * The secondary falls back to the saved Settings → Tresundios address, so a later change there still shows.
+ *
+ * @return array{primary:string,secondary:string}
+ */
+function tresundios_emails() {
+	$primary   = (string) apply_filters( 'tresundios_primary_email', 'navis@tresundios.com' );
+	$saved     = function_exists( 'tresundios_get' ) ? (string) tresundios_get( 'contact_email' ) : '';
+	$secondary = (string) apply_filters( 'tresundios_secondary_email', $saved && strcasecmp( $saved, $primary ) ? $saved : 'navis@tresundios.in' );
+	return array(
+		'primary'   => $primary,
+		'secondary' => strcasecmp( $secondary, $primary ) ? $secondary : '',
+	);
+}
+
+/**
+ * Free consultation booking (Google Calendar appointment page, meets on Google Meet).
+ * Public link: the short calendar link. Embed link: the saved `booking_url` setting (same schedule,
+ * `gv=true` form) so site.js can show the calendar in a dialog; Google blocks framing the short link.
+ *
+ * @return array{url:string,embed:string}
+ */
+function tresundios_booking() {
+	$embed = function_exists( 'tresundios_get' ) ? (string) tresundios_get( 'booking_url' ) : '';
+	return array(
+		'url'   => (string) apply_filters( 'tresundios_booking_link', 'https://calendar.app.google/QVEPY84z4yXZEAEj6' ),
+		'embed' => false !== strpos( $embed, 'gv=true' ) ? $embed : '',
+	);
+}
+
+/**
+ * Attributes for a booking link: opens the calendar in a new tab, or in the booking dialog when JS can embed it.
+ *
+ * @param string $location data-track-location value.
+ * @return string Escaped attribute string (starts with a space).
+ */
+function tresundios_booking_attrs( $location = 'site' ) {
+	$b = tresundios_booking();
+	return sprintf(
+		' href="%1$s" target="_blank" rel="noopener" data-book-call%2$s data-track="book_call" data-track-location="%3$s"',
+		esc_url( $b['url'] ),
+		$b['embed'] ? ' data-embed="' . esc_url( $b['embed'] ) . '"' : '',
+		esc_attr( $location )
+	);
+}
+
+/**
  * WhatsApp / email / phone links built from the site settings (Settings → Tresundios), so the
  * numbers live in one place. Used by the lead-buttons, audit-cta and package patterns.
  *
@@ -56,7 +104,7 @@ function tresundios_lead_links( $context = 'site' ) {
 	$s     = function_exists( 'tresundios_settings' ) ? tresundios_settings() : array();
 	$wa    = preg_replace( '/\D/', '', isset( $s['whatsapp'] ) ? $s['whatsapp'] : '' );
 	$tel   = preg_replace( '/[^\d+]/', '', isset( $s['phone'] ) ? $s['phone'] : '' );
-	$email = isset( $s['contact_email'] ) ? $s['contact_email'] : '';
+	$email = tresundios_emails()['primary'];
 	$msg   = rawurlencode( __( 'Hi Tresundios, I would like a free website & growth audit.', 'tresundios' ) );
 	return array(
 		'whatsapp' => array(
@@ -82,6 +130,15 @@ function tresundios_lead_links( $context = 'site' ) {
  */
 function tresundios_lead_buttons( $context = 'site' ) {
 	echo '<div class="lead-btns" role="group" aria-label="' . esc_attr__( 'Contact options', 'tresundios' ) . '"><span class="lead-label">' . esc_html__( 'Or reach us:', 'tresundios' ) . '</span>';
+	// The hero's primary button already books the call; elsewhere the meeting link leads the row.
+	if ( 'hero' !== $context ) {
+		printf(
+		'<a class="btn-tr btn-tr-ghost lead-btn lead-meet"%1$s>%2$s<span class="visually-hidden"> %3$s</span></a>',
+		tresundios_booking_attrs( $context ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper.
+		esc_html__( 'Book a Google Meet', 'tresundios' ),
+		esc_html__( '(opens booking calendar)', 'tresundios' )
+		);
+	}
 	foreach ( tresundios_lead_links( $context ) as $channel => $l ) {
 		if ( ! $l['url'] ) {
 			continue;
@@ -123,9 +180,17 @@ add_action(
 			'in_footer' => true,
 		);
 		wp_enqueue_script( 'tresundios-site', get_theme_file_uri( 'assets/js/site.js' ), array(), $v, $defer );
+		wp_add_inline_script( 'tresundios-site', 'window.tresundiosEmblem=' . wp_json_encode( get_theme_file_uri( 'assets/img/brand-icon/emblem-red.webp' ) ) . ';', 'before' );
 		// 2026 "3D & immersive" layer: CSS 3D + a small script, no WebGL library. Off under prefers-reduced-motion.
 		wp_enqueue_style( 'tresundios-immersive', get_theme_file_uri( 'assets/css/immersive.css' ), array( 'tresundios-products' ), $v . '.' . filemtime( get_theme_file_path( 'assets/css/immersive.css' ) ) );
-		wp_enqueue_script( 'tresundios-immersive', get_theme_file_uri( 'assets/js/immersive.js' ), array(), $v . '.' . filemtime( get_theme_file_path( 'assets/js/immersive.js' ) ), $defer );
+		// Ledger design system: loads last and owns the visual layer (site.css keeps layout).
+		wp_enqueue_style( 'tresundios-ledger', get_theme_file_uri( 'assets/css/ledger.css' ), array( 'tresundios-immersive' ), $v . '.' . filemtime( get_theme_file_path( 'assets/css/ledger.css' ) ) );
+		// Home hero: the ledger is written once on load (GSAP, self-hosted). No scroll-linked motion anywhere.
+		if ( is_front_page() ) {
+			wp_enqueue_style( 'tresundios-hero', get_theme_file_uri( 'assets/css/hero-ledger.css' ), array( 'tresundios-ledger' ), $v . '.' . filemtime( get_theme_file_path( 'assets/css/hero-ledger.css' ) ) );
+			wp_enqueue_script( 'gsap', get_theme_file_uri( 'assets/js/vendor/gsap.min.js' ), array(), '3.13.0', $defer );
+			wp_enqueue_script( 'tresundios-hero', get_theme_file_uri( 'assets/js/hero-ledger.js' ), array( 'gsap' ), $v . '.' . filemtime( get_theme_file_path( 'assets/js/hero-ledger.js' ) ), $defer );
+		}
 		if ( is_front_page() || is_post_type_archive( 'case_study' ) ) {
 			wp_enqueue_script( 'tresundios-work', get_theme_file_uri( 'assets/js/work.js' ), array(), $v, $defer );
 		}
@@ -138,7 +203,7 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'archivo-black', 'archivo' ) as $font ) {
+		foreach ( array( 'sora', 'archivo' ) as $font ) {
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 				esc_url( get_theme_file_uri( 'assets/fonts/' . $font . '.woff2' ) )
@@ -149,15 +214,83 @@ add_action(
 );
 
 /**
+ * Front page: hide the hero's animated parts until hero-ledger.js has set their start state, so
+ * there is no flash of the final layout. Skipped under reduced motion; a timeout reveals
+ * everything if the script never runs.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_front_page() ) {
+			return;
+		}
+		echo "<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('lg-intro');setTimeout(function(){d.classList.remove('lg-intro')},2500)})(document.documentElement);</script>\n";
+	},
+	2
+);
+
+/**
+ * Any booking link rendered from the saved calendar URL (e.g. the `#book-a-call` placeholder in the
+ * editor, handled by tresundios-core) uses the new public link and keeps the saved URL for the dialog.
+ */
+add_filter(
+	'render_block',
+	static function ( $html ) {
+		$b = tresundios_booking();
+		if ( ! $b['embed'] || false === strpos( $html, 'data-book-call' ) ) {
+			return $html;
+		}
+		return str_replace( 'href="' . esc_url( $b['embed'] ) . '"', 'href="' . esc_url( $b['url'] ) . '" data-embed="' . esc_url( $b['embed'] ) . '"', $html );
+	},
+	20
+);
+
+/**
+ * Work: only the seven work types are public. Any other (empty) work-type page redirects to /work/.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! is_tax( 'work_type' ) || ! function_exists( 'tresundios_work_types' ) ) {
+			return;
+		}
+		$term = get_queried_object();
+		if ( $term && ! isset( tresundios_work_types()[ $term->slug ] ) && 0 === (int) $term->count ) {
+			wp_safe_redirect( home_url( '/work/' ), 301 );
+			exit;
+		}
+	}
+);
+
+/**
+ * Work page meta description (Rank Math falls back to "Case studies Archive" otherwise);
+ * work-type pages use their category intro.
+ */
+add_filter(
+	'rank_math/frontend/description',
+	static function ( $desc ) {
+		if ( is_post_type_archive( 'case_study' ) ) {
+			return 'Case studies from Tresundios: branding, websites, e-commerce, landing pages, apps, DevOps and graphics for businesses in India, the UK, Australia, Vietnam, Kuwait and the Netherlands.';
+		}
+		if ( is_tax( 'work_type' ) ) {
+			$term = get_queried_object();
+			return $term && $term->description ? wp_strip_all_tags( $term->description ) : $desc;
+		}
+		return $desc;
+	}
+);
+
+/**
  * Favicon from the theme when no Site Icon is set.
  */
 add_action(
 	'wp_head',
 	static function () {
 		if ( ! has_site_icon() ) {
-			printf( '<link rel="icon" type="image/png" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/img/favicon.png' ) ) );
+			printf( '<link rel="icon" type="image/png" sizes="48x48" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/img/brand-icon/favicon-48.png' ) ) );
+			printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/img/brand-icon/apple-touch-icon.png' ) ) );
 		}
-		echo '<meta name="theme-color" content="#c74634">' . "\n";
+		echo '<meta name="theme-color" content="#FEFEFD">' . "\n";
 	}
 );
 
@@ -179,6 +312,19 @@ add_filter(
 		}
 		if ( 'tresundios/pricing' === $slug ) {
 			return do_blocks( '<!-- wp:pattern {"slug":"tresundios/packages-home"} /-->' );
+		}
+		// Case studies sit before "Technology & growth" (which closes the services pattern):
+		// render them there once, and drop them from their stored position further down.
+		static $work_moved = false, $inserting = false;
+		if ( 'tresundios/growth-system' === $slug && ! $work_moved ) {
+			$work_moved = true;
+			$inserting  = true;
+			$work       = do_blocks( '<!-- wp:pattern {"slug":"tresundios/work"} /-->' );
+			$inserting  = false;
+			return $work . $html;
+		}
+		if ( 'tresundios/work' === $slug && $work_moved && ! $inserting ) {
+			return '';
 		}
 		return $html;
 	},

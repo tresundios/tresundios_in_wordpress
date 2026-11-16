@@ -15,12 +15,16 @@ defined( 'ABSPATH' ) || exit;
 
 $tresundios_addr = sprintf( '%s, %s %s, %s, India', $data['street_address'], $data['locality'], substr( $data['postal_code'], 0, 3 ) . ' ' . substr( $data['postal_code'], 3 ), $data['region_name'] );
 $tresundios_tel  = preg_replace( '/[^\d+]/', '', $data['phone'] );
+$tresundios_mail = tresundios_emails();
 
 if ( 'footer' === $attributes['variant'] ) :
 	?>
 	<address class="nap" style="font-style:normal">
 		<ul>
-			<li><a href="mailto:<?php echo esc_attr( $data['contact_email'] ); ?>"><?php echo esc_html( $data['contact_email'] ); ?></a></li>
+			<li><a href="mailto:<?php echo esc_attr( $tresundios_mail['primary'] ); ?>"><?php echo esc_html( $tresundios_mail['primary'] ); ?></a></li>
+			<?php if ( $tresundios_mail['secondary'] ) : ?>
+				<li><a href="mailto:<?php echo esc_attr( $tresundios_mail['secondary'] ); ?>"><?php echo esc_html( $tresundios_mail['secondary'] ); ?></a></li>
+			<?php endif; ?>
 			<li><a href="tel:<?php echo esc_attr( $tresundios_tel ); ?>"><?php echo esc_html( $data['phone'] ); ?></a></li>
 			<li><?php echo esc_html( $data['legal_name'] ); ?>, <?php echo esc_html( $tresundios_addr ); ?></li>
 		</ul>
@@ -46,9 +50,12 @@ endif;
 
 $tresundios_lines = array(
 	array( __( 'Phone', 'tresundios' ), $data['phone'], 'tel:' . $tresundios_tel ),
-	array( __( 'Email', 'tresundios' ), $data['contact_email'], 'mailto:' . $data['contact_email'] ),
+	array( __( 'Email', 'tresundios' ), $tresundios_mail['primary'], 'mailto:' . $tresundios_mail['primary'] ),
 	array( __( 'Registered office', 'tresundios' ), $tresundios_addr, '' ),
 );
+if ( $tresundios_mail['secondary'] ) {
+	array_splice( $tresundios_lines, 2, 0, array( array( __( 'Email (India)', 'tresundios' ), $tresundios_mail['secondary'], 'mailto:' . $tresundios_mail['secondary'] ) ) );
+}
 ?>
 <div class="lines">
 	<?php foreach ( $tresundios_lines as $i => $line ) : ?>

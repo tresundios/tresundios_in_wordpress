@@ -1,0 +1,132 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned the Enamel Signboard. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Enamel Signboard",
+      "kicker": "THE ROLL",
+      "lineage": "white enamel name and office plates on Indian streets and building fronts",
+      "thesis": "A business is only as big as it is visible: every section is a crisp plate fixed to a clean wall, the business name set to fill it.",
+      "palette": ["#FEFEFD", "#312D2A", "#C84637"],
+      "materials": ["vitreous enamel plate", "lime-washed wall", "painted rule"],
+      "viewport": "One wide enamel plate carries 'Small business. Big-brand presence.' at plate-filling scale, with a red-ruled border, the audit CTA as a fixed brass-plate button and three verified facts riveted beneath.",
+      "risk": "Turns into street-sign kitsch if plates get dents, rust or fake rivets; it must stay crisp, modern and quiet.",
+      "raised": [
+        {"from": "challenger-crouwel", "raise": "Every plate snaps to one visible 12-column module grid; nothing floats off-grid."},
+        {"from": "challenger-fight-poster", "raise": "Headlines are set to fill their plate's measure, not left small in whitespace."},
+        {"from": "challenger-akari", "raise": "Red is reserved for one live action per view, like a single stamp."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Bahi-khata Ledger",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "red cloth-bound Indian account books",
+      "thesis": "Growth recorded line by line: services, prices and results set as ruled ledger entries with red margin rules.",
+      "palette": ["#FEFEFD", "#312D2A", "#C84637"],
+      "materials": ["ruled paper", "red cloth binding", "ink entries"],
+      "viewport": "A ledger spread: the headline as the opening entry, prices and facts in ruled columns, the audit CTA as the page's total line.",
+      "risk": "The most familiar reading for an Indian business audience, and it can tip into nostalgia."
+    },
+    {
+      "id": "challenger-crouwel",
+      "kind": "challenger",
+      "catalogId": "crouwel-grid-specimen",
+      "label": "Grid Specimen",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel grid-built type posters",
+      "thesis": "The layout grid stays visible as the design's armature.",
+      "palette": ["#FEFEFD", "#312D2A", "#C84637"],
+      "materials": ["construction grid", "hairline"],
+      "viewport": "Monumental grid-built headline over small neutral grotesk.",
+      "case": "Holds product clarity, but loses audience identification: SME owners don't know Dutch modernism.",
+      "risk": "Reads as a design studio flexing rather than a growth partner.",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp"
+    },
+    {
+      "id": "challenger-fight-poster",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-fight-poster",
+      "label": "Fight Poster",
+      "verdict": "declined",
+      "lineage": "boxing bills",
+      "thesis": "Two names colliding at a versus mark.",
+      "palette": ["#f3ead8", "#111111", "#c9a227"],
+      "materials": ["newsprint", "slab ink"],
+      "viewport": "Small business vs big brand.",
+      "case": "Declined on both axes: too loud for a refined, trust-first brief. Kept: headlines fill their measure.",
+      "risk": "Shouty."
+    },
+    {
+      "id": "challenger-akari",
+      "kind": "challenger",
+      "catalogId": "paper-folds-pleats-deployable-akari-light-sculpture",
+      "label": "Akari Paper Light",
+      "verdict": "declined",
+      "lineage": "Noguchi paper lamps",
+      "thesis": "Glowing paper volumes.",
+      "palette": ["#f4ead6", "#2b2b2b", "#d0452f"],
+      "materials": ["washi", "bamboo"],
+      "viewport": "Lit volumes in a dim room.",
+      "case": "Declined on both axes: no link to an Indian SME's world. Kept: red as one live stamp.",
+      "risk": "Ornamental."
+    },
+    {
+      "id": "challenger-ascii",
+      "kind": "challenger",
+      "catalogId": "medium-native-ascii-live-scene-render",
+      "label": "ASCII Scene",
+      "verdict": "declined",
+      "lineage": "glyph-density renders",
+      "thesis": "Scenes drawn in type.",
+      "palette": ["#000000", "#33ff66"],
+      "materials": ["phosphor"],
+      "viewport": "Live glyph grid.",
+      "case": "Declined on both axes: off-brand and off-audience.",
+      "risk": "Novelty."
+    },
+    {
+      "id": "challenger-detector",
+      "kind": "challenger",
+      "catalogId": "scientific-notation-particle-detector-event-display",
+      "label": "Event Display",
+      "verdict": "declined",
+      "lineage": "collider event displays",
+      "thesis": "Tracks out of one collision.",
+      "palette": ["#05070d", "#f5d000", "#2fb7ff"],
+      "materials": ["vacuum", "steel rings"],
+      "viewport": "Concentric detector section.",
+      "case": "Declined on both axes: dark, technical, wrong audience.",
+      "risk": "Alienating."
+    },
+    {
+      "id": "challenger-clay",
+      "kind": "challenger",
+      "catalogId": "clay-ceramics-fracture-coiled-earth-tower",
+      "label": "Coiled Earth Tower",
+      "verdict": "declined",
+      "lineage": "coil-built clay",
+      "thesis": "Growth as courses rising.",
+      "palette": ["#b5562f", "#efe3d3", "#3a2a20"],
+      "materials": ["terracotta"],
+      "viewport": "Banded tower.",
+      "case": "Declined on both axes: the terracotta ground fights the brand palette.",
+      "risk": "Earthy craft feel."
+    },
+    {
+      "id": "canon",
+      "kind": "canon",
+      "label": "Category standard",
+      "kicker": "PLAYED STRAIGHT",
+      "lineage": "premium agency sites",
+      "thesis": "A clean, conventional premium agency site in your three colours.",
+      "palette": ["#FEFEFD", "#312D2A", "#C84637"],
+      "materials": ["white", "hairline"],
+      "viewport": "Headline, subcopy, CTA and proof row.",
+      "risk": "Looks like many other agencies."
+    }
+  ]
+}

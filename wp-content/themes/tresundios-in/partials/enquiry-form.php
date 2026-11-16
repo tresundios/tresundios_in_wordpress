@@ -24,7 +24,7 @@ $tresundios_plan_msg = __( 'I’m interested in: %s.', 'tresundios' );
 <form class="enquiry glass" id="enquiry" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" novalidate data-enquiry
 	data-msg-required="<?php esc_attr_e( 'Please add your name and an email or phone number so we can reply.', 'tresundios' ); ?>"
 	data-msg-sending="<?php esc_attr_e( 'Sending…', 'tresundios' ); ?>"
-	data-msg-failed="<?php echo esc_attr( sprintf( /* translators: 1: email, 2: phone. */ __( 'Could not reach the server. Please email %1$s or WhatsApp %2$s.', 'tresundios' ), tresundios_get( 'contact_email' ), tresundios_get( 'phone' ) ) ); ?>"
+	data-msg-failed="<?php echo esc_attr( sprintf( /* translators: 1: email, 2: phone. */ __( 'Could not reach the server. Please email %1$s or WhatsApp %2$s.', 'tresundios' ), tresundios_emails()['primary'], tresundios_get( 'phone' ) ) ); ?>"
 	data-msg-plan="<?php echo esc_attr( $tresundios_plan_msg ); ?>"
 	data-svc-aliases="<?php echo esc_attr( wp_json_encode( function_exists( 'tresundios_enquiry_service_aliases' ) ? tresundios_enquiry_service_aliases() : array() ) ); ?>">
 	<p class="eyebrow"><?php esc_html_e( 'Project enquiry', 'tresundios' ); ?></p>

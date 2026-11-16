@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group row g-4"><!-- wp:group {"className":"col-lg-5","layout":{"type":"default"}} -->
 <div class="wp-block-group col-lg-5"><!-- wp:group {"className":"cta-pane glass","layout":{"type":"default"}} -->
 <div class="wp-block-group cta-pane glass"><!-- wp:html -->
-<img class="watermark" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icon.webp' ) ); ?>" alt="" width="200" height="200" loading="lazy">
+<img class="watermark" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/brand-icon/emblem-white.webp' ) ); ?>" alt="" width="240" height="240" loading="lazy">
 <!-- /wp:html -->
 
 <!-- wp:paragraph {"className":"eyebrow"} -->

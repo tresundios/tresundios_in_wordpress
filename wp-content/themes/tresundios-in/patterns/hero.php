@@ -1,91 +1,175 @@
 <?php
 /**
- * Title: Hero with trust facts
+ * Title: Hero — Ledger reel
  * Slug: tresundios/hero
  * Categories: tresundios
- * Description: Home hero: positioning, audit CTA, WhatsApp/email/phone and verifiable trust facts.
+ * Description: Home hero: promise, consultation CTA, contact options and a 60-second motion piece. A ledger page turns through five real client case studies, showing brand first, then visibility, then a quoted outcome, each linking to its case study. Motion: assets/js/hero-ledger.js.
  *
- * Stats rule: only facts Tresundios can verify (registration, dates, published prices, scope).
- * No satisfaction scores, savings percentages or client counts until they are measured.
+ * Truth rule: every line in the reel comes from the client's case study (deliverables and a quoted result); no invented messages or figures.
+ * Verified facts only in the copy (registration, dates, published prices, scope).
  *
  * @package Tresundios\Theme\In
  */
 
 defined( 'ABSPATH' ) || exit;
+
+// Real accounts from the case studies (brand first, then visibility, then a quoted outcome).
+// Each: tab, name, place, logo (theme image) or monogram, steps, identity chip, rollout rows, outcome, case study slug.
+$lg_accounts = array(
+	array(
+		'tab'      => 'Salon',
+		'name'     => 'Maria Beauty Care',
+		'place'    => 'Women’s beauty salon, Nagercoil',
+		'logo'     => 'case-studies/maria-brand/logo-color.webp',
+		'steps'    => array( 'Salon identity', 'Visibility', 'Outcome' ),
+		'chip'     => '4 logo versions',
+		'rows'     => array( array( 'page', 'Custom WordPress website', 'Live' ), array( 'pin', 'Online appointment booking', 'Live' ), array( 'reel', 'Portfolio gallery', 'Live' ) ),
+		'outcome'  => 'An elegant, mobile-friendly design that reinforces the salon’s premium positioning.',
+		'slug'     => 'maria-beauty-care-portfolio',
+	),
+	array(
+		'tab'      => 'Food & retail',
+		'name'     => 'The Delightful Pantry',
+		'place'    => 'Botanical syrups, Australia',
+		'logo'     => 'case-studies/pantry-brand/logo.webp',
+		'steps'    => array( 'Brand & print', 'Visibility', 'Outcome' ),
+		'chip'     => 'Logo · brochure · merch',
+		'rows'     => array( array( 'page', 'WooCommerce online store', 'Live' ), array( 'search', 'Product pages & sale pricing', 'Live' ), array( 'ad', 'Tasting banner & feedback card', 'Printed' ) ),
+		'outcome'  => 'Clearer product presentation: each product page answers what it is, what is in it and what it costs.',
+		'slug'     => 'the-delightful-pantry-brand-identity',
+	),
+	array(
+		'tab'      => 'Parish',
+		'name'     => 'St. Anne’s Church',
+		'place'    => 'Rajakrishnapuram, since 1910',
+		'logo'     => 'case-studies/st-annes-logo/logo.webp',
+		'steps'    => array( 'Parish emblem', 'Visibility', 'Outcome' ),
+		'chip'     => 'Emblem in Tamil',
+		'rows'     => array( array( 'page', 'Tamil & English website', 'Live' ), array( 'reel', 'Mass live stream', 'Linked' ), array( 'pin', 'Feasts, prayers & readings', 'Live' ) ),
+		'outcome'  => 'Mass timings, the live stream, feast programmes, prayers and readings are each a tap away on a phone.',
+		'slug'     => 'st-annes-church-rajakrishnapuram-website',
+	),
+	array(
+		'tab'      => 'Job portal',
+		'name'     => 'LàmViệc360',
+		'place'    => 'Job portal, Vietnam',
+		'logo'     => 'case-studies/lamviec360/logo.webp',
+		'steps'    => array( 'Brand identity', 'Rollout', 'Outcome' ),
+		'chip'     => 'Logo + 33-page guide',
+		'rows'     => array( array( 'page', 'Brand guidelines', '33 pages' ), array( 'search', 'Colour, type & icon system', 'Delivered' ), array( 'ad', 'Letterhead & business cards', 'Delivered' ) ),
+		'outcome'  => 'One reference document so every team and partner applies the brand the same way.',
+		'slug'     => 'lamviec360-brand-identity',
+	),
+	array(
+		'tab'      => 'Healthcare',
+		'name'     => 'RoboMed Innovations',
+		'place'    => 'Medical devices, B2B healthcare',
+		'monogram' => 'RM',
+		'steps'    => array( 'Visual identity', 'Visibility', 'Outcome' ),
+		'chip'     => 'Clinical visual style',
+		'rows'     => array( array( 'page', 'Redesigned website', 'Live' ), array( 'search', 'Device portfolio pages', 'Live' ), array( 'reel', 'Professional product photography', 'Live' ) ),
+		'outcome'  => 'A modern, responsive design lifts trust and user experience for B2B clients.',
+		'slug'     => 'robomed-innovations-website-redesign',
+	),
+);
+
+$lg_icons = array(
+	'pin'    => '<path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8z"/><circle cx="8" cy="6" r="1.8"/>',
+	'reel'   => '<rect x="2" y="2" width="12" height="12" rx="2"/><path d="M6.5 5.5v5l4-2.5z"/>',
+	'search' => '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>',
+	'page'   => '<rect x="3" y="2" width="10" height="12" rx="1"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>',
+	'ad'     => '<path d="M2 6v4h3l5 3V3L5 6z"/><path d="M12.5 6.5c.7.8.7 2.2 0 3"/>',
+);
 ?>
-<!-- wp:group {"className":"container tr-sec","layout":{"type":"default"}} -->
-<div class="wp-block-group container tr-sec"><!-- wp:group {"className":"row hero align-items-center g-5","layout":{"type":"default"}} -->
-<div class="wp-block-group row hero align-items-center g-5"><!-- wp:group {"className":"col-lg-7 reveal","layout":{"type":"default"}} -->
-<div class="wp-block-group col-lg-7 reveal"><!-- wp:html -->
-<span class="eyebrow d-inline-flex align-items-center gap-2"><img class="icon-badge" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/favicon.webp' ) ); ?>" alt="" width="22" height="22">Chennai-based digital studio for ambitious SMEs</span>
-<h1 class="hero-title mt-3">
-	<span class="ht-line" style="--d:0">Websites, <span class="ht-chip">apps</span> <span class="ht-outline">and</span> </span>
-	<span class="ht-line" style="--d:1">digital <span class="ht-mark">growth<svg class="ht-scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 11" /></svg></span> systems </span>
-	<span class="ht-line" style="--d:2"><span class="grad">for ambitious SMEs.</span></span>
-</h1>
-<!-- /wp:html -->
-
-<!-- wp:paragraph {"className":"lede mt-4"} -->
-<p class="lede mt-4">Tresundios builds high-converting websites, e-commerce stores and mobile apps—then connects them with branding, content and performance marketing to turn attention into revenue.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons {"className":"mt-4 pt-1"} -->
-<div class="wp-block-buttons mt-4 pt-1"><!-- wp:button {"className":"has-arrow"} -->
-<div class="wp-block-button has-arrow"><a class="wp-block-button__link wp-element-button" href="#audit" data-track="cta_click" data-track-location="hero">Get a free website &amp; growth audit </a></div>
-<!-- /wp:button -->
-
-<!-- wp:button {"className":"is-style-ghost"} -->
-<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">See our work</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
 <!-- wp:html -->
-<?php tresundios_lead_buttons( 'hero' ); ?>
-<ul class="d-flex flex-wrap gap-2 mt-4 list-unstyled trust-chips" aria-label="Company facts"><li class="chip">Chennai-based</li><li class="chip">DPIIT-recognised startup</li><li class="chip">Established November 2024</li></ul>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:html -->
-<div class="col-lg-5">
-	<div class="hero-stack scene3d mx-auto" data-scene3d>
-		<div class="cube-wrap" aria-hidden="true">
-			<div class="cube" data-cube>
-				<div class="face f-front"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icon.webp' ) ); ?>" alt="" width="96" height="96" fetchpriority="high"></div>
-				<div class="face f-back">Apps</div>
-				<div class="face f-right">Web</div>
-				<div class="face f-left">Ads</div>
-				<div class="face f-top">Brand</div>
-				<div class="face f-bottom">Growth</div>
-			</div>
+<section class="lg-hero container" data-lg-hero aria-labelledby="lg-title">
+	<div class="lg-copy">
+		<h1 id="lg-title" class="lg-title">Small business. <span class="lg-accent">Big-brand presence.</span></h1>
+		<p class="lg-sub">Branding first, then the digital marketing that gets it seen—websites, ads, content and apps for growing clinics, schools, builders and other Indian businesses, from one Chennai studio.</p>
+		<div class="wp-block-buttons lg-actions">
+			<div class="wp-block-button has-arrow"><a class="wp-block-button__link wp-element-button"<?php echo tresundios_booking_attrs( 'hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>>Book a free consultation<span class="visually-hidden"> (opens booking calendar)</span></a></div>
+			<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">See our work</a></div>
 		</div>
-		<div class="glass float a spot" aria-hidden="true" data-depth="60">
-			<div class="dots"><i></i><i></i><i></i></div>
-			<div class="mini-title">Enquiry sources · tracked</div>
-			<div class="kpi" style="font-size:26px">WhatsApp · Call · Form</div>
-			<div class="bars"><span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:62%"></span><span style="height:70%"></span><span style="height:78%"></span><span style="height:90%"></span></div>
-		</div>
-		<div class="glass float b spot" aria-hidden="true" data-depth="30">
-			<div class="mini-title">Brand kit</div>
-			<div class="d-flex gap-2 mt-3"><span class="swatch" style="background:#c74634"></span><span class="swatch" style="background:#666666"></span><span class="swatch" style="background:#ffffff"></span><span class="swatch" style="background:#000000"></span></div>
-			<div class="display-face mt-3" style="font-size:22px;font-weight:600">Aa Bb</div>
-		</div>
-		<div class="glass float c spot" aria-hidden="true" data-depth="90">
-			<div class="mini-title">Store checkout</div>
-			<div class="kpi" style="font-size:26px">Mobile-first</div>
-			<div class="text-muted-tr" style="font-size:13px">Speed · tracking · UX review</div>
-			<div class="meter"><div style="width:85%"></div></div>
-		</div>
+		<?php tresundios_lead_buttons( 'hero' ); ?>
+		<p class="lg-facts">Chennai-based · DPIIT-recognised startup · Websites from ₹34,999 excl. GST</p>
 	</div>
-</div>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
 
-<!-- wp:html -->
-<ul class="stats glass row g-0 row-cols-2 row-cols-md-4">
-	<li class="stat col"><div class="n">5</div><div class="l">integrated services, one studio</div></li>
-	<li class="stat col"><div class="n">₹34,999</div><div class="l">websites from, published pricing (excl. GST)</div></li>
-	<li class="stat col"><div class="n">24h</div><div class="l">reply to every enquiry</div></li>
-	<li class="stat col"><div class="n">2034</div><div class="l">DPIIT certificate valid until</div></li>
-</ul>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
+	<figure class="lg-reel" data-lg-reel>
+		<div class="lg-shapes" aria-hidden="true">
+			<svg class="lg-ring" viewBox="0 0 200 200" data-lg-shape="ring"><circle cx="100" cy="100" r="96"/></svg>
+			<i class="lg-dot" data-lg-shape="dot"></i>
+			<i class="lg-square" data-lg-shape="square"></i>
+			<svg class="lg-tri" viewBox="0 0 40 40" data-lg-shape="tri"><path d="M20 5l16 28H4z"/></svg>
+		</div>
+		<div class="lg-ledger lg-pages" data-lg-ledger>
+			<?php
+			foreach ( $lg_accounts as $i => $a ) :
+				$lg_case = get_page_by_path( $a['slug'], OBJECT, 'case_study' );
+				$lg_link = $lg_case ? get_permalink( $lg_case ) : home_url( '/work/' );
+				?>
+				<article class="lg-page<?php echo 0 === $i ? ' is-active' : ''; ?>" data-lg-page="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( sprintf( 'Case study: %s', $a['name'] ) ); ?>">
+					<div class="lg-head" data-lg-part="head">
+						<span><img class="lg-stamp" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/brand-icon/emblem-charcoal.webp' ) ); ?>" alt="" width="18" height="18">Client 0<?php echo (int) $i + 1; ?> · <?php echo esc_html( $a['tab'] ); ?></span>
+						<span>Case study</span>
+					</div>
+
+					<div class="lg-block">
+						<span class="lg-step" data-lg-part="label"><?php echo esc_html( $a['steps'][0] ); ?></span>
+						<div class="lg-brand">
+							<span class="lg-mark-wrap<?php echo empty( $a['logo'] ) ? ' is-mono' : ''; ?>" data-lg-part="tile">
+								<?php if ( ! empty( $a['logo'] ) ) : ?>
+									<img class="lg-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . $a['logo'] ) ); ?>" alt="<?php echo esc_attr( $a['name'] . ' logo' ); ?>" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>" decoding="async">
+								<?php else : ?>
+									<span class="lg-mono" aria-hidden="true"><?php echo esc_html( $a['monogram'] ); ?></span>
+								<?php endif; ?>
+								<i class="lg-spark lg-spark-c" data-lg-part="spark" aria-hidden="true"></i><i class="lg-spark lg-spark-s" data-lg-part="spark" aria-hidden="true"></i><i class="lg-spark lg-spark-p" data-lg-part="spark" aria-hidden="true"></i>
+							</span>
+							<div class="lg-brand-text">
+								<b data-lg-part="name"><?php echo esc_html( $a['name'] ); ?></b>
+								<span data-lg-part="tagline"><?php echo esc_html( $a['place'] ); ?></span>
+							</div>
+							<div class="lg-kit"><span class="lg-chip" data-lg-part="swatch"><?php echo esc_html( $a['chip'] ); ?></span></div>
+						</div>
+					</div>
+
+					<div class="lg-block">
+						<span class="lg-step" data-lg-part="label"><?php echo esc_html( $a['steps'][1] ); ?></span>
+						<ul class="lg-channels">
+							<?php foreach ( $a['rows'] as $row ) : ?>
+								<li data-lg-part="channel">
+									<svg class="lg-ic" viewBox="0 0 16 16" aria-hidden="true"><?php echo $lg_icons[ $row[0] ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></svg>
+									<span><?php echo esc_html( $row[1] ); ?></span>
+									<em data-lg-part="status"><?php echo esc_html( $row[2] ); ?></em>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+
+					<div class="lg-block">
+						<span class="lg-step" data-lg-part="label"><?php echo esc_html( $a['steps'][2] ); ?></span>
+						<p class="lg-outcome" data-lg-part="msg"><?php echo esc_html( $a['outcome'] ); ?></p>
+					</div>
+
+					<div class="lg-total" data-lg-part="total">
+						<span><?php echo esc_html( $a['name'] ); ?></span>
+						<a class="lg-free" href="<?php echo esc_url( $lg_link ); ?>" data-track="case_study_click" data-track-location="hero-reel">Read the case study<span aria-hidden="true"> →</span></a>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="lg-controls" data-lg-controls hidden>
+			<div class="lg-tabs" role="group" aria-label="Client case studies">
+				<?php foreach ( $lg_accounts as $i => $a ) : ?>
+					<button type="button" class="lg-tab" data-lg-go="<?php echo (int) $i; ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+						<span><?php echo esc_html( $a['tab'] ); ?></span><i class="lg-progress" aria-hidden="true"></i>
+					</button>
+				<?php endforeach; ?>
+			</div>
+			<button type="button" class="lg-pause" data-lg-pause aria-pressed="false" aria-label="Pause animation">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path class="lg-pause-ic" d="M5 3v10M11 3v10"/><path class="lg-play-ic" d="M5 3l8 5-8 5z"/></svg>
+			</button>
+		</div>
+	</figure>
+</section>
+<!-- /wp:html -->

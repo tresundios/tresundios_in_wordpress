@@ -10,7 +10,7 @@
 
 /* Homepage teaser */
 .product-teaser{padding-block:clamp(24px,4vw,48px)}
-.product-teaser-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(20px,3vw,32px);border-left:12px solid var(--wp--preset--color--red)!important}
+.product-teaser-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(20px,3vw,32px);}
 .product-teaser-inner>.wp-block-group{flex:1 1 420px;display:grid;gap:8px}
 .product-teaser-title{font-size:var(--wp--preset--font-size--h3)}
 .product-teaser-inner p{font-weight:500;max-width:60ch}

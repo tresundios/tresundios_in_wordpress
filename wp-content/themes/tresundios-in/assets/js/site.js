@@ -14,6 +14,13 @@
 		} );
 	}
 
+	/* Header: hairline once the page has scrolled */
+	if ( nav ) {
+		var setScrolled = function () { nav.classList.toggle( 'is-scrolled', window.scrollY > 8 ); };
+		window.addEventListener( 'scroll', setScrolled, { passive: true } );
+		setScrolled();
+	}
+
 	/* Spotlight position on cards */
 	document.addEventListener( 'pointermove', function ( e ) {
 		var el = e.target.closest && e.target.closest( '.spot' );
@@ -55,18 +62,21 @@
 		} );
 	} );
 
-	/* Book-a-call dialog (the link opens Google Calendar directly without JS) */
+	/* Book-a-call dialog: shows the embeddable calendar (data-embed) in a dialog; without it, or without JS,
+	   the link opens the Google Calendar booking page in a new tab. */
 	var dialog;
 	document.addEventListener( 'click', function ( e ) {
 		var a = e.target.closest( 'a[data-book-call]' );
-		if ( ! a || ! window.HTMLDialogElement || e.metaKey || e.ctrlKey || e.shiftKey ) return;
+		var src = a && ( a.getAttribute( 'data-embed' ) || ( /gv=true/.test( a.href ) ? a.href : '' ) );
+		if ( ! a || ! src || ! window.HTMLDialogElement || e.metaKey || e.ctrlKey || e.shiftKey ) return;
 		e.preventDefault();
 		if ( ! dialog ) {
 			dialog = document.createElement( 'dialog' );
 			dialog.className = 'book-dialog';
 			dialog.setAttribute( 'aria-labelledby', 'bookTitle' );
-			dialog.innerHTML = '<header><h2 id="bookTitle">Book a free call</h2><button class="icon-btn" type="button" aria-label="Close" data-close>✕</button></header>' +
-				'<div class="body"><iframe title="Choose an appointment time with Tresundios" src="' + esc( a.href ) + '"></iframe></div>';
+			dialog.innerHTML = '<header><img class="book-emblem" src="' + esc( window.tresundiosEmblem || '' ) + '" alt="" width="28" height="28"><h2 id="bookTitle">Book a free call on Google Meet</h2><button class="icon-btn" type="button" aria-label="Close" data-close>✕</button></header>' +
+				'<div class="body"><iframe title="Choose an appointment time with Tresundios" src="' + esc( src ) + '"></iframe>' +
+				'<p class="book-alt"><a href="' + esc( a.href ) + '" target="_blank" rel="noopener">Open the booking page in a new tab</a></p></div>';
 			dialog.addEventListener( 'click', function ( ev ) { if ( ev.target === dialog || ev.target.closest( '[data-close]' ) ) dialog.close(); } );
 			document.body.appendChild( dialog );
 		}

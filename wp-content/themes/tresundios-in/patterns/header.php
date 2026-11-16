@@ -35,6 +35,10 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:navigation-link {"label":"Contact","url":"<?php echo esc_url( home_url( '/contact/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 <!-- /wp:navigation -->
 
+<!-- wp:html -->
+<a class="nav-book"<?php echo tresundios_booking_attrs( 'header' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>><?php esc_html_e( 'Book a call', 'tresundios' ); ?><span class="visually-hidden"> <?php esc_html_e( '(opens booking calendar)', 'tresundios' ); ?></span></a>
+<!-- /wp:html -->
+
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( is_front_page() ? '#audit' : home_url( '/contact/#audit' ) ); ?>" data-track="cta_click" data-track-location="header"><span class="cta-long"><?php esc_html_e( 'Free website & growth audit', 'tresundios' ); ?></span><span class="cta-short"><?php esc_html_e( 'Free audit', 'tresundios' ); ?></span></a></div>

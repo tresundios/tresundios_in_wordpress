@@ -1,0 +1,135 @@
+/* Home hero: copy + the ledger reel. Without JS (or under reduced motion) page 1 shows in its
+   final state; hero-ledger.js plays the 36s reel and reveals the controls. */
+.lg-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center;
+  padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,6vw,5rem);min-height:min(calc(100svh - 76px),860px)}
+@media (min-width:992px){.lg-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+
+.lg-title{font-size:clamp(2.5rem,5.2vw,4.5rem);line-height:1.02;letter-spacing:-.035em;max-width:13ch;margin:0}
+.lg-accent{color:var(--red)}
+.lg-sub{font-size:var(--wp--preset--font-size--large);line-height:1.55;color:var(--muted);max-width:46ch;margin:1.5rem 0 0}
+.lg-actions{margin-top:2rem}
+.lg-facts{margin:1.75rem 0 0;padding-top:1rem;border-top:1px solid var(--rule);font:500 .75rem/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);max-width:48ch}
+
+/* ---- The ledger page frame (red double margin rule) ---- */
+.lg-reel{margin:0}
+.lg-ledger{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(1.25rem,2.4vw,1.75rem) clamp(1.25rem,2.4vw,1.75rem) clamp(1.25rem,2.4vw,1.5rem) clamp(2.25rem,4vw,3rem)}
+.lg-ledger::before{content:"";position:absolute;top:0;bottom:0;left:clamp(1.1rem,2vw,1.5rem);width:4px;border-inline:1px solid var(--red)}
+.lg-pages{display:grid}
+.lg-page{grid-area:1/1;visibility:hidden}
+.lg-page.is-active{visibility:visible}
+
+.lg-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:.75rem;border-bottom:1px solid var(--ink);
+  font:500 .75rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lg-head span:first-child{color:var(--ink)}
+.lg-block{padding:.9rem 0;border-bottom:1px solid var(--rule)}
+.lg-step{display:block;margin-bottom:.6rem;font:500 .6875rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red-text)}
+
+/* 01 Brand: the client's own mark, name, palette */
+.lg-brand{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mark text" "kit kit";gap:.75rem 1rem;align-items:center}
+@media (min-width:480px){.lg-brand{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mark text kit"}}
+.lg-mark{grid-area:mark;width:52px;height:52px;padding:6px;border-radius:12px;background:var(--b3);fill:none;stroke:var(--b1);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.lg-brand-text{grid-area:text;min-width:0}
+.lg-brand-text b{display:block;font:650 1.1875rem/1.2 var(--f-display);letter-spacing:-.02em;color:var(--b2)}
+.lg-brand-text span{display:block;font-size:.8125rem;color:var(--muted);margin-top:.15rem}
+.lg-kit{grid-area:kit;display:flex;align-items:center;gap:.4rem}
+.lg-swatch{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(49,45,42,.12)}
+.lg-type{margin-left:.35rem;font:650 1.125rem/1 var(--f-display);color:var(--b1)}
+
+/* 02 Visibility: channel entries */
+.lg-channels{list-style:none;margin:0;padding:0}
+.lg-channels li{display:flex;align-items:center;gap:.65rem;padding:.4rem 0;font-size:.9375rem;color:var(--ink)}
+.lg-channels li+li{border-top:1px dashed var(--rule)}
+.lg-ic{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lg-channels span{flex:1;min-width:0}
+.lg-channels em{font:500 .6875rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--b1);
+  padding:.3rem .45rem;border:1px solid currentColor;border-radius:2px}
+
+/* 03 Enquiries: messages arriving */
+.lg-messages{display:grid;gap:.45rem;justify-items:start}
+.lg-msg{margin:0;max-width:92%;padding:.5rem .75rem;border-radius:2px 10px 10px 10px;background:var(--shade);font-size:.875rem;line-height:1.4;color:var(--ink)}
+.lg-msg+.lg-msg{justify-self:end;border-radius:10px 2px 10px 10px}
+
+.lg-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.9rem;font:650 1.0625rem/1.3 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.lg-free{display:inline-block;padding-bottom:.2rem;border-bottom:3px double var(--red);color:var(--red-text)}
+
+/* ---- Controls: chapter tabs with progress, pause (WCAG 2.2.2) ---- */
+.lg-controls{display:flex;align-items:stretch;gap:.75rem;margin-top:.75rem}
+.lg-controls[hidden]{display:none}
+.lg-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:.75rem}
+.lg-tab{position:relative;min-height:44px;padding:.6rem 0 .75rem;background:none;border:0;border-top:1px solid var(--rule);text-align:left;cursor:pointer;
+  font:500 .75rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.lg-tab[aria-pressed="true"]{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.lg-tab:hover{color:var(--ink)}}
+.lg-progress{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.lg-pause{flex:none;width:44px;min-height:44px;display:grid;place-items:center;background:none;border:1px solid var(--rule-strong);border-radius:var(--radius-sm);color:var(--ink);cursor:pointer;
+  transition:border-color .2s,background-color .2s}
+@media (hover:hover) and (pointer:fine){.lg-pause:hover{border-color:var(--ink)}}
+.lg-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-pause .lg-play-ic{display:none}
+.lg-pause[aria-pressed="true"] .lg-play-ic{display:block}
+.lg-pause[aria-pressed="true"] .lg-pause-ic{display:none}
+
+/* Gate set in <head> only when motion is allowed; JS lifts it once start states are set. */
+.lg-intro [data-lg-ledger]{visibility:hidden}
+
+@media (max-width:575.98px){
+  .lg-hero{min-height:0;padding-top:2rem}
+  .lg-actions .wp-block-button,.lg-actions .wp-block-button__link{width:100%}
+}
+
+/* ---- Brand shapes around the ledger (rotate / zoom with the reel; static without motion) ---- */
+.lg-hero{overflow-x:clip}
+.lg-reel{position:relative}
+.lg-reel .lg-ledger{z-index:1}
+.lg-shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
+.lg-ring{position:absolute;width:min(78%,420px);aspect-ratio:1;right:-14%;top:-12%;fill:none;stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:2 7}
+.lg-dot{position:absolute;width:clamp(44px,5vw,68px);aspect-ratio:1;border-radius:50%;background:var(--red);left:-26px;top:-26px}
+.lg-square{position:absolute;width:clamp(30px,3.4vw,46px);aspect-ratio:1;background:var(--ink);right:-20px;bottom:96px;border-radius:2px}
+.lg-tri{position:absolute;width:clamp(26px,2.8vw,38px);left:-30px;bottom:30%;fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round}
+
+/* Brand burst: three sparks around the mark tile */
+.lg-mark-wrap{grid-area:mark;position:relative;display:block;width:52px;height:52px}
+.lg-mark{grid-area:auto}
+.lg-spark{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px}
+.lg-spark-c{border-radius:50%;background:var(--red);transform:translate(-34px,-26px)}
+.lg-spark-s{background:var(--ink);transform:translate(36px,-24px) rotate(45deg)}
+.lg-spark-p{background:linear-gradient(var(--red),var(--red)) center/8px 2px no-repeat,linear-gradient(var(--red),var(--red)) center/2px 8px no-repeat;transform:translate(30px,32px)}
+
+/* Five accounts: tabs wrap to two rows on phones */
+.lg-tabs{grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr))}
+@media (max-width:575.98px){
+  .lg-ring{width:90%;right:-20%;top:-6%}
+  .lg-dot{left:-14px;top:-14px}
+  .lg-square{right:-10px}
+  .lg-tri{left:-16px}
+}
+/* Five tabs on one row from tablet up; pause keeps its own 44px square. */
+.lg-controls{align-items:flex-start}
+.lg-pause{height:44px}
+@media (min-width:576px){.lg-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}.lg-tab{font-size:.6875rem;letter-spacing:.04em}}
+.lg-spark-s{transform:translate(30px,-30px) rotate(45deg)}
+.lg-spark-p{transform:translate(30px,30px)}
+@media (max-width:575.98px){.lg-dot,.lg-tri,.lg-square{display:none}}
+@media (min-width:576px){.lg-ring{right:-3%;top:-9%;width:min(70%,380px)}.lg-square{right:-14px}}
+.lg-stamp{width:18px;height:18px;margin-right:.5rem;vertical-align:-4px}
+
+/* ---- Real client accounts: logo slot, deliverable chip, quoted outcome, case-study link ---- */
+.lg-page:not(.is-active){visibility:hidden}
+.lg-mark-wrap{width:auto;height:56px;min-width:56px;display:grid;place-items:center;padding:0 .5rem;border:1px solid var(--rule);border-radius:var(--radius);background:#fff}
+.lg-logo{display:block;height:46px;width:auto;max-width:150px;object-fit:contain}
+.lg-mark-wrap.is-mono{width:56px;padding:0;background:var(--shade)}
+.lg-mono{font:650 1.125rem/1 var(--f-display);letter-spacing:-.02em;color:var(--red)}
+.lg-brand-text b{color:var(--ink)}
+.lg-chip{font:500 .6875rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:.4rem .55rem;border:1px solid var(--rule-strong);border-radius:2px;white-space:nowrap}
+.lg-channels em{color:var(--red-text)}
+.lg-outcome{margin:0;font:500 .9375rem/1.5 var(--f-body);color:var(--ink);max-width:46ch}
+.lg-total a.lg-free{text-decoration:none;font-size:1rem}
+.lg-total a.lg-free:hover{color:var(--ink);border-bottom-color:var(--ink)}
+@media (max-width:575.98px){.lg-chip{white-space:normal}}
+/* Outcome as a quotation (no side stripe); chip on its own row; total line stacks on phones. */
+.lg-outcome{position:relative;padding-left:1.5rem}
+.lg-outcome::before{content:"\201C";position:absolute;left:0;top:-.2rem;font:650 1.75rem/1 var(--f-display);color:var(--red)}
+.lg-brand,.lg-brand{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"mark text" "kit kit"!important}
+.lg-kit{margin-top:.1rem}
+@media (max-width:575.98px){.lg-total{flex-direction:column;align-items:flex-start;gap:.5rem}}

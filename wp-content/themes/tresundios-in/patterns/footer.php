@@ -20,7 +20,7 @@ $tresundios_u = static function ( $path ) {
 <div class="wp-block-group foot glass"><!-- wp:group {"className":"row g-4","layout":{"type":"default"}} -->
 <div class="wp-block-group row g-4"><!-- wp:html -->
 	<div class="col-md-6 col-lg-4">
-		<a href="<?php echo $tresundios_u( '/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" aria-label="<?php esc_attr_e( 'Tresundios home', 'tresundios' ); ?>"><img class="logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-light.webp' ) ); ?>" alt="Tresundios" width="176" height="30" loading="lazy"></a>
+		<a href="<?php echo $tresundios_u( '/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" aria-label="<?php esc_attr_e( 'Tresundios home', 'tresundios' ); ?>"><img class="logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/logo-dark.webp' ) ); ?>" alt="Tresundios" width="176" height="30" loading="lazy"></a>
 		<p class="mt-3"><?php esc_html_e( 'Websites, e-commerce stores and digital growth systems that turn attention into enquiries, bookings and sales for Indian SMEs.', 'tresundios' ); ?></p>
 		<p class="foot-product mt-3"><?php esc_html_e( 'Our products:', 'tresundios' ); ?> <a href="https://www.dentalpin.in/"><?php esc_html_e( 'DentalPin India', 'tresundios' ); ?></a></p>
 	</div>

@@ -66,7 +66,9 @@ if ( ! $data ) {
 	// 2026 structure: client & industry → problem → what we built → services used → results → CTA.
 	// Results with no measured number show the visible placeholder below; replace it in the case study's "results" field.
 	$tresundios_placeholder = '[Add measurable result: e.g., 35% more enquiries within 3 months]';
-	$tresundios_services    = $data['types'] ? $data['types'] : $data['tech'];
+	// A case study can list its own services (e.g. DevOps · Capacity planning); otherwise its work types, then its stack.
+	$tresundios_own_services = array_filter( (array) get_post_meta( $data['id'], 'services', true ) );
+	$tresundios_services    = $tresundios_own_services ? array_values( $tresundios_own_services ) : ( $data['types'] ? $data['types'] : $data['tech'] );
 	$tresundios_has_number  = false;
 	foreach ( $data['results'] as $r ) {
 		if ( preg_match( '/\d/', ( $r['label'] ?? '' ) . ( $r['text'] ?? '' ) ) ) {
@@ -100,6 +102,15 @@ if ( ! $data ) {
 				'legily-uk-serum-portal'              => array( '2 months', 'To design in Figma and build a responsive portal with three core journeys: Shop, About and the Affiliate programme.' ),
 				'beyon-education-study-abroad-portal' => array( '5 months', 'To build a WordPress portal with university profiles, course catalogues and an interactive application system.' ),
 				'robomed-innovations-website-redesign' => array( '6 weeks', 'To rebuild the site around the medical-device portfolio, with responsive layouts for desktop and mobile.' ),
+				'the-delightful-pantry-australia-ecommerce'   => array( 'Live', 'An Australian WooCommerce store with categories, product pages, sale pricing, cart, checkout and customer accounts.' ),
+				'dr-natesan-park-walkers-association-website' => array( 'One page', 'Covering the association, its office bearers and members, an events archive, a park gallery and membership.' ),
+				'st-annes-church-rajakrishnapuram-website'    => array( 'Since 1910', 'A parish community served online in Tamil and English: Mass times, live stream, feasts, prayers, readings and support.' ),
+				'lamviec360-brand-identity'                   => array( '33 pages', 'Of brand guidelines: logo rules, colour, typography, pattern, icons, corporate assets and photography.' ),
+				'maria-beauty-care-brand-identity'            => array( '4 versions', 'Of one logo: colour, black, white and embossed, for signage, social media, print and the web.' ),
+				'the-delightful-pantry-brand-identity'        => array( '6 pieces', 'Logo, brochure, feedback card, two T-shirt graphics and a table banner, in one handcrafted style.' ),
+				'st-annes-church-rajakrishnapuram-logo'       => array( 'Since 1910', 'A devotional emblem for the parish, with its name in Tamil, for the website, feasts and print.' ),
+				'gvr-groups-smart-automation-poster'          => array( 'One poster', 'The full range of smart home and security solutions, shown at a glance around the GVR Groups logo.' ),
+				'life-insurance-northern-ireland-landing-page' => array( 'One action', 'Every section leads to a quote request, with a Free quote bar that stays on screen.' ),
 			);
 			$tresundios_fact = isset( $tresundios_delivery[ $data['slug'] ] ) ? $tresundios_delivery[ $data['slug'] ] : null;
 			if ( ! $tresundios_fact && $data['duration'] ) {

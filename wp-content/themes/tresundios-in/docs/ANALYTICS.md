@@ -52,3 +52,7 @@ Every lead link and CTA carries data attributes. Tracking is connected to these 
 - [ ] Key events are marked in GA4 Admin → Events, and imported into Google Ads if ads are running.
 - [ ] Internal traffic filter set for the office IP; the local/staging domain is excluded.
 - [ ] The privacy policy mentions analytics, and consent mode is set if required.
+
+## Booking clicks (added with the Google Meet booking link)
+
+Every link to the free-consultation calendar carries `data-track="book_call"` and `data-track-location` (`header`, `hero`, `audit`, `footer`, or the lead-row context). It opens https://calendar.app.google/QVEPY84z4yXZEAEj6 in a new tab, or the same calendar in the booking dialog when JavaScript is on. Change the link with the `tresundios_booking_link` filter (functions.php).
